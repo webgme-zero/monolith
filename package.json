@@ -1,0 +1,28 @@
+{
+  "name": "monolith",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "node scripts/start-dev.mjs",
+    "build": "npm run build -w @monolith/client",
+    "test": "npm run test -w @monolith/client",
+    "test:browser": "npm run test:browser -w @monolith/client",
+    "typecheck": "npm run typecheck -w @monolith/client",
+    "lint": "npm run lint -w @monolith/client",
+    "docker:mongo": "docker compose up -d mongo",
+    "engine:start": "node scripts/serve-engine.mjs",
+    "seed": "node scripts/seed-projects.mjs",
+    "amd-to-esm": "node scripts/amd-to-esm.mjs",
+    "verify-types": "node scripts/verify-types.mjs"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/generator": "^7.26.5",
+    "@babel/parser": "^7.26.7",
+    "@babel/traverse": "^7.26.7",
+    "@babel/types": "^7.26.7"
+  }
+}

@@ -1,0 +1,52 @@
+/*globals define, $*/
+/*jshint browser: true*/
+/**
+ * @author rkereskenyi / https://github.com/rkereskenyi
+ */
+import WidgetBase from "js/Controls/PropertyGrid/Widgets/WidgetBase";
+import ColorPicker from "js/Controls/ColorPicker";
+export default (function (WidgetBase: any, ColorPicker: any) {
+  'use strict';
+
+  var ColorPickerWidget,
+    DIV_BASE = $('<div/>', {
+      id: 'cpw',
+      class: 'color-picker'
+    });
+  ColorPickerWidget = function (this: any, propertyDesc: any) {
+    var self = this,
+      c,
+      colorPicker;
+    this._enabled = true;
+    WidgetBase.call(this, propertyDesc);
+    this.__colorDiv = DIV_BASE.clone();
+    this.__colorDiv.on('click', function (event: any) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (self._enabled) {
+        c = self.getValue();
+        colorPicker = new ColorPicker({
+          el: self.__colorDiv,
+          color: c
+        });
+        colorPicker.onColorChanged = function (color: any) {
+          self.setValue(color);
+          self.fireFinishChange();
+        };
+      }
+    });
+    this.updateDisplay();
+    this.el.append(this.__colorDiv);
+  };
+  ColorPickerWidget.prototype = Object.create(WidgetBase.prototype);
+  ColorPickerWidget.prototype.constructor = ColorPickerWidget;
+  ColorPickerWidget.prototype.updateDisplay = function (this: any) {
+    this.__colorDiv.css('background-color', this.getValue());
+    return WidgetBase.prototype.updateDisplay.call(this);
+  };
+  ColorPickerWidget.prototype.setReadOnly = function (this: any, isReadOnly: any) {
+    WidgetBase.prototype.setReadOnly.call(this, isReadOnly);
+    this._enabled = !this._isReadOnly;
+  };
+  return ColorPickerWidget;
+})(WidgetBase, ColorPicker);

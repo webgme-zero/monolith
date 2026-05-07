@@ -1,0 +1,49 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "strict": false,
+    "allowUmdGlobalAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowJs": true,
+    "checkJs": false,
+    "noUncheckedIndexedAccess": false,
+    "exactOptionalPropertyTypes": false,
+    "verbatimModuleSyntax": false,
+    "skipLibCheck": true,
+    "rootDir": ".",
+    "outDir": "dist-tsc",
+    "baseUrl": ".",
+    "types": [],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "paths": {
+      "blob/*": ["src/engine/common/blob/*"],
+      "assets/*": ["src/assets/*"],
+      "common/*": ["src/engine/common/*"],
+      "client/*": ["src/engine/client/*"],
+      "executor/*": ["src/engine/common/executor/*"],
+      "plugin/DecoratorGenerator/DecoratorGenerator/*": ["src/engine/plugin/coreplugins/DecoratorGenerator/*"],
+      "plugin/LayoutGenerator/LayoutGenerator/*": ["src/engine/plugin/coreplugins/LayoutGenerator/*"],
+      "plugin/VisualizerGenerator/VisualizerGenerator/*": ["src/engine/plugin/coreplugins/VisualizerGenerator/*"],
+      "plugin/CustomPluginConfig/CustomPluginConfig/*": ["src/engine/plugin/coreplugins/CustomPluginConfig/*"],
+      "plugin/*": ["src/engine/plugin/*"],
+      "js/*": ["src/js/*"],
+      "layout/*": ["src/js/Layouts/*"],
+      "panel/*": ["src/js/Panels/*"],
+      "lib/*": ["src/lib/*"],
+      "*": ["node_modules/*", "src/types/shims/*"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/**/*.spec.ts",
+    "src/main.legacy.js",
+    "src/lib/raphael/**",
+    "src/lib/autorouter/**",
+    "src/lib/purl/**",
+    "src/lib/filesaver/**",
+    "src/lib/jquery/jquery.dataTables.ts"
+  ]
+}

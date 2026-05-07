@@ -1,0 +1,6 @@
+{
+  "name": "@monolith/server",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Placeholder for future TypeScript WebGME server port"
+}
